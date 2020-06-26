@@ -4,7 +4,9 @@ If you have an old Windows machine or Macintosh computer that can still run and 
 
 ## Notes on Setting up VirtualBox
 
-Set up a **Windows XP** VM. Don't even think about Windows 95 or Windows 98, even though the _Rockett_ games and the _Secret Paths_ games work there in principle. That's because VirtualBox has infinitely better support for Windows XP in general. Here's why. 
+Set up a **Windows XP** VM. Don't even think about Windows 95 or Windows 98, even though the _Rockett_ games and the _Secret Paths_ games work there in principle. That's because VirtualBox has infinitely better support for Windows XP in general.
+
+Skip this section if you don't care to hear the gory details.
 
 - All my current computers do not contain an internal CD-ROM drive, so I need to use a USB-powered external one. But Windows 95 and Windows 98 barely understand what an external CD-ROM drive even is, let alone a USB one. Furtherore, getting the drivers properly installed in the guest and/or the USB passthrough working correctly on the host is a complete nightmare.
 
