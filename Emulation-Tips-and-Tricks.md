@@ -8,9 +8,11 @@ Set up a **Windows XP** VM. Don't even think about Windows 95 or Windows 98, eve
 
 - All my current computers do not contain an internal CD-ROM drive, so I need to use a USB-powered external one. But Windows 95 and Windows 98 barely understand what an external CD-ROM drive even is, let alone a USB one. Furtherore, getting the drivers properly installed in the guest and/or the USB passthrough working correctly on the host is a complete nightmare.
 
-- The other difficulty relates to displays. The games _require_ a display resolution of (at least) 640x480 and >= 256 colors. It turns out this is super difficult to get working in an emulated Windows 95/98! That's because the emulated display device provided by VirtualBox is _too new_, containing all sorts of high-tech features that simply did not exist in 1998. There is a project on 
+- The other difficulty relates to displays. The games _require_ a display resolution of (at least) 640x480 and >= 256 colors. It turns out this is super difficult to get working in an emulated Windows 95/98! That's because the emulated display device provided by VirtualBox is _too new_, containing all sorts of high-tech features that simply did not exist in 1998. There is a project or two on the internet which try to give 95 and 98 new drivers for newer displays (I should link them here at some point), but, meh. 
 
-- Sound doesn't work out of the (Virtual) box, either. That's because Windows 95/98 don't natively come with a driver for the emulated sound card provided by VirtualBox. You gotta hunt around for Realtek's "AC'97" driver and you also have to futz with lots of settings on the host side, too. 
+- Sound doesn't work out of the (Virtual) box, either. That's because Windows 95/98 don't natively come with a driver for the emulated sound card provided by VirtualBox. You gotta hunt around for Realtek's "AC'97" driver and you also have to futz with lots of settings on the host side, too.
+
+- Oh yeah, you have to come up with a way to transfer files from your host to the guest even though you probably don't have such things as proper networking set up. I ended up creating ISO disk images on my Mac (`hdiutil makehybrid [options...]`)and "inserting" them into the guest's CD-ROM drive. Blehhhh
 
 TL;DR stick to Windows XP, please. It Just Works. I seriously went down that 95/98 rabbit hole already, it was horrible, and it still doesn't work reliably.
 
