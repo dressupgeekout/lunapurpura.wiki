@@ -7,6 +7,7 @@ These are the games which @dressupgeekout is currently focused on.
 * _Rockett's New School_
 * _Rockett's Tricky Decision_
 * _Rockett's Secret Invitation_
+* _Rockett's First Dance_
 
 
 ### Lower priority
