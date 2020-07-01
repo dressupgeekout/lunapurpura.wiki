@@ -18,22 +18,26 @@ A single XPK file may specify one or more individual graphics. For example, it m
 
 Luna Purpura has not consulted source code nor documentation of any kind from Presage Software. Therefore, the names of instructions are entirely Luna Purpura's invention.
 
+| Prefix | Name | Description |
+| ---    | ---  | ---         |
+| 0x0    | `XPKINST_REPEAT`      | |
+| 0x2    | `XPKINST_XSKIP`       | |
+| 0x3    | `XPKINST_BIGXSKIP`    | |
+| 0x4    | `XPKINST_RLE`         | |
+| 0x5    | `XPKINST_BIGRLE`      | |
+| 0x6    | `XPKINST_DIRECT`      | |
+| 0x7    | `XPKINST_BIGDIRECT`   | |
+| 0x8    | `XPKINST_LINEREPEAT`  | |
+| 0xA    | `XPKINST_SETXNL`      | |
+| 0xB    | `XPKINST_BIGSETXNL`   | |
+| 0xC    | `XPKINST_RLENL`       | |
+| 0xD    | `XPKINST_BIGRLENL`    | |
+| 0xE    | `XPKINST_DIRECTNL`    | |
+| 0xF    |` XPKINST_BIGDIRECTNL` | |
 
-	XPKINST_REPEAT = 0x0, /* Opcode 0 instead of argument 0 ... */
-	XPKINST_RLENEXT = 0x00, /* ... BUT, opcode 0 AND argument 0 is a special case */
-	XPKINST_XSKIP = 0x2,
-	XPKINST_BIGXSKIP = 0x3,
-	XPKINST_RLE = 0x4,
-	XPKINST_EOF = 0x41,
-	XPKINST_BIGRLE = 0x5,
-	XPKINST_DIRECT = 0x6,
-	XPKINST_BIGDIRECT = 0x7,
-	XPKINST_LINEREPEAT = 0x8,
-	XPKINST_LINEREPEAT_END = 0x81,
-	XPKINST_SETXNL = 0xA,
-	XPKINST_BIGSETXNL = 0xB,
-	XPKINST_RLENL = 0xC,
-	XPKINST_BIGRLENL = 0xD,
-	XPKINST_DIRECTNL = 0xE,
-	XPKINST_BIGDIRECTNL = 0xF,
+<!--
 
+| 0x41 `XPKINST_EOF`
+- 0x81 `XPKINST_LINEREPEAT_END`
+0x00: `XPKINST_RLENEXT`
+-->
