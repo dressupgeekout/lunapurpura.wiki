@@ -26,3 +26,4 @@ These are the games which @dressupgeekout is _not_ currently focused on, primari
 - [PRX, PRD/PRS File Formats](https://github.com/dressupgeekout/lunapurpura/wiki/PRX,-PRD,-PRS-Technical-Documentation)
 - [SMF File Format](https://github.com/dressupgeekout/lunapurpura/wiki/SMF-Technical-Documentation)
 - [XPK File Format](https://github.com/dressupgeekout/lunapurpura/wiki/XPK-Technical-Documentation)
+- [Luna Purpura's Lua Bindings](https://github.com/dressupgeekout/lunapurpura/wiki/Lua-Bindings-Technical-Documentation)
