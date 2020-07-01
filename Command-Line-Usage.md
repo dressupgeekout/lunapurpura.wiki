@@ -1,7 +1,31 @@
 This article describes how to use the various command line tools which Luna Purpura provides.
 
+* `clu`
+* `tools/clu2png`
 * `xpk`
 * `tools/fakesqs2`
+
+---------
+
+## `clu`
+
+The `clu` program reads CLU files, which are color lookup tables. The tool doesn't do anything except list each of the colors in the table. The program really ought to let you convert a CLU to a PNG image, but as of this writing, that's taken care of by the `tools/clu2png` Ruby script for now.
+
+```
+$ ./build/src/clu/clu ./zz-tricky/Scene2/\!Scene2.CLU  2>/dev/null | head
+========================================
+<255,255,255>
+<128,0,0>
+<0,128,0>
+<128,128,0>
+<0,0,128>
+<128,0,128>
+<0,128,128>
+<128,128,128>
+<253,253,253>
+```
+
+Every CLU file specifies exactly 256 colors.
 
 ---------
 
