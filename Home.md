@@ -20,6 +20,11 @@ These are the games which @dressupgeekout is _not_ currently focused on, primari
 * _Secret Paths to the Sea_
 
 
+## Command Line Usage
+
+- [Command Line Usage](https://github.com/dressupgeekout/lunapurpura/wiki/Command-Line-Usage)
+
+
 ## Technical Documentation
 
 - [CLU File Format](https://github.com/dressupgeekout/lunapurpura/wiki/CLU-Technical-Documentation)
