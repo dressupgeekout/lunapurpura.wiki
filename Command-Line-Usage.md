@@ -11,3 +11,21 @@ usage: fakesqs2 [options ...] file
 ```
 
 You can safely use `fakesqs2` on AIFF files, and AIFF-C files which do not use SQS2 compression. A copy of the original file will be generated instead.
+
+By the way, you can install the [sox](http://sox.sourceforge.net/) software and use the `soxi` tool to quickly determine whether file is SQS2-ified or not:
+
+```
+$ soxi D1TrailerBox.Aif 
+
+Input File     : 'D1TrailerBox.Aif'
+Channels       : 1
+Sample Rate    : 22050
+Precision      : 16-bit
+Duration       : 00:00:00.28 = 6208 samples ~ 21.1156 CDDA sectors
+File Size      : 12.5k
+Bit Rate       : 355k
+Sample Encoding: 16-bit Signed Integer PCM
+
+$ soxi marquee.Aif 
+soxi FAIL formats: can't open input file `marquee.Aif': Unsupported AIFC compression type `SQS2'
+```
