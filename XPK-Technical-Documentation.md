@@ -18,22 +18,24 @@ A single XPK file may specify one or more individual graphics. For example, it m
 
 Luna Purpura has not consulted source code nor documentation of any kind from Presage Software. Therefore, the names of instructions are entirely Luna Purpura's invention.
 
+In the following table, _(NEWLINE)_ means: "Go to the beginning of the next line", that is: **_x_ := 0, and _y_ := _y_+1**
+
 | Prefix | Name | Description |
 | ---    | ---  | ---         |
-| 0x0    | `XPKINST_REPEAT`      | |
-| 0x2    | `XPKINST_XSKIP`       | |
-| 0x3    | `XPKINST_BIGXSKIP`    | |
-| 0x4    | `XPKINST_RLE`         | |
-| 0x5    | `XPKINST_BIGRLE`      | |
-| 0x6    | `XPKINST_DIRECT`      | |
-| 0x7    | `XPKINST_BIGDIRECT`   | |
-| 0x8    | `XPKINST_LINEREPEAT`  | |
-| 0xA    | `XPKINST_SETXNL`      | |
-| 0xB    | `XPKINST_BIGSETXNL`   | |
-| 0xC    | `XPKINST_RLENL`       | |
-| 0xD    | `XPKINST_BIGRLENL`    | |
-| 0xE    | `XPKINST_DIRECTNL`    | |
-| 0xF    |` XPKINST_BIGDIRECTNL` | |
+| 0x0<i>n</i>    | `XPKINST_REPEAT`      | |
+| 0x2<i>n</i>    | `XPKINST_XSKIP`       | Skip _n_ bytes in the _x_ direction |
+| 0x3<i>n</i>    | `XPKINST_BIGXSKIP`    | Skip _n_+16 bytes in the _x_ direction |
+| 0x4<i>n</i>    | `XPKINST_RLE`         | The following color will be painted _n_ times |
+| 0x5<i>n</i>    | `XPKINST_BIGRLE`      | The following color will be painted _n_+16 times |
+| 0x6<i>n</i>    | `XPKINST_DIRECT`      | The following _n_ bytes represent individual colors |
+| 0x7<i>n</i>    | `XPKINST_BIGDIRECT`   | The following _n_+16 bytes represent individual colors |
+| 0x8<i>n</i>    | `XPKINST_LINEREPEAT`  | |
+| 0xA<i>n</i>    | `XPKINST_SETXNL`      | |
+| 0xB<i>n</i>    | `XPKINST_BIGSETXNL`   | Go down 1 line, and _n_+16 is the new _x_ coordinate |
+| 0xC<i>n</i>    | `XPKINST_RLENL`       | _(NEWLINE)_, and the following color will be painted _n_ times |
+| 0xD<i>n</i>    | `XPKINST_BIGRLENL`    | _(NEWLINE)_, and the following color will be painted _n_+16 times |
+| 0xE<i>n</i>    | `XPKINST_DIRECTNL`    | _(NEWLINE)_, and the following _n_ bytes represent individual colors |
+| 0xF<i>n</i>    |` XPKINST_BIGDIRECTNL` | _(NEWLINE)_, and the following _n_+16 bytes represent individual colors |
 
 <!--
 
