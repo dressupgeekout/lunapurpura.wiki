@@ -1,6 +1,11 @@
 This article describes how to use the various command line tools which Luna Purpura provides.
 
-### `xpk`
+* `xpk`
+* `tools/fakesqs2`
+
+---------
+
+## `xpk`
 
 The `xpk` tool tries to decode XPK graphics.
 
@@ -26,7 +31,9 @@ If PNG support is present (CMake option `LUNAPURPURA_XPK_PNG_SUPPORT`, enabled b
 $ ./build/src/xpk/xpk -c tricky/IDGlobal/IDPalette.CLU -p -o /tmp/MAVglasses_01_H.png tricky/IDL/Mavi/MAVglasses_01_H.XPK 
 ```
 
-### `tools/fakesqs2`
+----------
+
+## `tools/fakesqs2`
 
 SQS2 compression is unknown to FFmpeg, VLC, vgmstream, and, well, virtually all audio software ever. We'll need to reverse engineer it. However, it turns out that the far more popular, well-understood compression scheme "SDX2" is a fairly close approximation. `fakesqs2` is a Ruby script which "patches" a AIFF-C file with SQS2 compression and writes a new file which pretends to be encoded with SDX2 compression. This allows the most of the audio for most of the _Rockett_ titles to be audible, but note that it's heavily distorted.
 
