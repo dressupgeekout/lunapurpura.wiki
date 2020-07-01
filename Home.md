@@ -23,6 +23,6 @@ These are the games which @dressupgeekout is _not_ currently focused on, primari
 ## Technical Documentation
 
 - [CLU File Format](https://github.com/dressupgeekout/lunapurpura/wiki/CLU-Technical-Documentation)
-- [PRX, PRD/PRS File Formats](https://github.com/dressupgeekout/lunapurpura/wiki/PRX-PRD-PRS-Technical-Documentation)
+- [PRX, PRD/PRS File Formats](https://github.com/dressupgeekout/lunapurpura/wiki/PRX,-PRD,-PRS-Technical-Documentation)
 - [SMF File Format](https://github.com/dressupgeekout/lunapurpura/wiki/SMF-Technical-Documentation)
 - [XPK File Format](https://github.com/dressupgeekout/lunapurpura/wiki/XPK-Technical-Documentation)
