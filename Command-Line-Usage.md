@@ -1,5 +1,31 @@
 This article describes how to use the various command line tools which Luna Purpura provides.
 
+### `xpk`
+
+The `xpk` tool tries to decode XPK graphics.
+
+```
+xpk: usage: xpk [-h] [-p] -c clu -o output file
+```
+
+XPK graphics do not store color information directly, they only store indices into a color lookup table, or CLU. Therefore, you MUST provide the path to a CLU file in order to decode an XPK. You'll know which CLU to use because (typically) a single one can be found in each PRX (or PRS) archive. `IDPalette.CLU` or `_IDGlobal.CLU` will be used for anything that's contained in a student's locker.
+
+By default, `xpk` will write raw RGBA samples (24 bits per pixel). [GraphicsMagick](http://www.graphicsmagick.org/) (and/or [ImageMagick](https://imagemagick.org/index.php)) will allow you to do interesting things with them, but you'll need to pay attention to the width and height of the image. You'll need GraphicsMagick's `-depth` and `-size` options like so:
+
+```
+$ ./build/src/xpk/xpk -c tricky/IDGlobal/IDPalette.CLU -o /tmp/MAVglasses_01_H.rgba tricky/IDL/Mavi/MAVglasses_01_H.XPK 
+1 entry(ies):
+	XPKEntry offset=36 dimensions=106x73 pos=188x362
+
+$ gm convert -depth 8 -size 106x73 rgba:/tmp/MAVglasses_01_H.rgba [output_options ...] <outfile>
+```
+
+If PNG support is present (CMake option `LUNAPURPURA_XPK_PNG_SUPPORT`, enabled by default) then `xpk` gains support for the `-p` option. When enabled, `-p` will generate a PNG image instead of raw RGBA samples.
+
+```
+$ ./build/src/xpk/xpk -c tricky/IDGlobal/IDPalette.CLU -p -o /tmp/MAVglasses_01_H.png tricky/IDL/Mavi/MAVglasses_01_H.XPK 
+```
+
 ### `tools/fakesqs2`
 
 SQS2 compression is unknown to FFmpeg, VLC, vgmstream, and, well, virtually all audio software ever. We'll need to reverse engineer it. However, it turns out that the far more popular, well-understood compression scheme "SDX2" is a fairly close approximation. `fakesqs2` is a Ruby script which "patches" a AIFF-C file with SQS2 compression and writes a new file which pretends to be encoded with SDX2 compression. This allows the most of the audio for most of the _Rockett_ titles to be audible, but note that it's heavily distorted.
