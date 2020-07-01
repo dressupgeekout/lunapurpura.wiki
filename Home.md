@@ -1,3 +1,5 @@
+Welcome to the Luna Purpura wiki!
+
 ## Games we plan on supporting
 
 ### Higher priority
@@ -16,3 +18,11 @@ These are the games which @dressupgeekout is _not_ currently focused on, primari
 
 * _Secret Paths in the Forest_
 * _Secret Paths to the Sea_
+
+
+## Technical Documentation
+
+- [CLU File Format](https://github.com/dressupgeekout/lunapurpura/wiki/CLU-Technical-Documentation)
+- [PRX, PRD/PRS File Formats](https://github.com/dressupgeekout/lunapurpura/wiki/PRX-PRD-PRS-Technical-Documentation)
+- [SMF File Format](https://github.com/dressupgeekout/lunapurpura/wiki/SMF-Technical-Documentation)
+- [XPK File Format](https://github.com/dressupgeekout/lunapurpura/wiki/XPK-Technical-Documentation)
