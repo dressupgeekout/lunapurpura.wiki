@@ -7,7 +7,7 @@ This article describes how to use the various command line tools which Luna Purp
 
 ## `xpk`
 
-The `xpk` tool tries to decode XPK graphics.
+The `xpk` tool tries to decode XPK graphics. Note that a single XPK file can define multiple images (e.g. individual frames in an animation) but as of this writing, `xpk` will only try to decode the first image.
 
 ```
 xpk: usage: xpk [-h] [-p] -c clu -o output file
