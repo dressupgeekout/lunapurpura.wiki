@@ -1,5 +1,10 @@
 Welcome to the Luna Purpura wiki!
 
+## Game Status
+
+- The [Game Status Chart](https://github.com/dressupgeekout/lunapurpura/wiki/Game-Status-Chart) gives an overview of what works and what doesn't.
+
+
 ## Games we plan on supporting
 
 ### Higher priority
