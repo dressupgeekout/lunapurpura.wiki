@@ -25,17 +25,24 @@ In the following table, _(NEWLINE)_ means: "Go to the beginning of the next line
 | 0x0<i>n</i>    | `XPKINST_REPEAT`      | |
 | 0x2<i>n</i>    | `XPKINST_XSKIP`       | Skip _n_ bytes in the _x_ direction |
 | 0x3<i>n</i>    | `XPKINST_BIGXSKIP`    | Skip _n_+16 bytes in the _x_ direction |
-| 0x4<i>n</i>    | `XPKINST_RLE`         | The following color will be painted _n_ times |
 | 0x5<i>n</i>    | `XPKINST_BIGRLE`      | The following color will be painted _n_+16 times |
 | 0x6<i>n</i>    | `XPKINST_DIRECT`      | The following _n_ bytes represent individual colors |
 | 0x7<i>n</i>    | `XPKINST_BIGDIRECT`   | The following _n_+16 bytes represent individual colors |
-| 0x8<i>n</i>    | `XPKINST_LINEREPEAT`  | |
 | 0xA<i>n</i>    | `XPKINST_SETXNL`      | |
 | 0xB<i>n</i>    | `XPKINST_BIGSETXNL`   | Go down 1 line, and _n_+16 is the new _x_ coordinate |
 | 0xC<i>n</i>    | `XPKINST_RLENL`       | _(NEWLINE)_, and the following color will be painted _n_ times |
 | 0xD<i>n</i>    | `XPKINST_BIGRLENL`    | _(NEWLINE)_, and the following color will be painted _n_+16 times |
 | 0xE<i>n</i>    | `XPKINST_DIRECTNL`    | _(NEWLINE)_, and the following _n_ bytes represent individual colors |
 | 0xF<i>n</i>    |` XPKINST_BIGDIRECTNL` | _(NEWLINE)_, and the following _n_+16 bytes represent individual colors |
+
+
+### More complicated ones
+
+| .   | .   | .
+| --- | --- | ---
+| 0x4<i>n</i>    | `XPKINST_RLE`         | The following color will be painted _n_ times |
+| 0x8<i>n</i> (_n_ != 1) | `XPKINST_LINEREPEAT`     | |
+| 0x81                   | `XPKINST_LINEREPEAT_END` | Terminator for `XPKINST_LINEREPEAT` |
 
 <!--
 
