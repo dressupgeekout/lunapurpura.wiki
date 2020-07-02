@@ -4,6 +4,7 @@ ensure everything works on all the platforms we do plan on supporting.
 
 @dressupgeekout's primary development environment is Mac OS X.
 
+# Support Chart
 
 ## Critical platforms
 
@@ -25,3 +26,9 @@ welcome.
 | OS       | Can build? |
 | ---      | ---        |
 | NetBSD   | ?          |
+
+
+
+# Building on Windows
+
+AFAICT, Cygwin will be necessary. I should give it a shot, once I have access to a proper Windows setup again. 
