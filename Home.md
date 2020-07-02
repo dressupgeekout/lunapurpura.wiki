@@ -2,7 +2,8 @@ Welcome to the Luna Purpura wiki!
 
 ## Game Status
 
-- The [Game Status Chart](https://github.com/dressupgeekout/lunapurpura/wiki/Game-Status-Chart) gives an overview of what works and what doesn't.
+- The [Game Status Chart](https://github.com/dressupgeekout/lunapurpura/wiki/Game-Status-Chart)
+  gives an overview of what works and what doesn't.
 
 
 ## Games we plan on supporting
@@ -19,7 +20,8 @@ These are the games which @dressupgeekout is currently focused on.
 
 ### Lower priority
 
-These are the games which @dressupgeekout is _not_ currently focused on, primarily because she doesn't have the original CD-ROMs:
+These are the games which @dressupgeekout is _not_ currently focused on,
+primarily because she doesn't have the original CD-ROMs:
 
 * _Secret Paths in the Forest_
 * _Secret Paths to the Sea_

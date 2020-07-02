@@ -9,7 +9,10 @@ This article describes how to use the various command line tools which Luna Purp
 
 ## `clu`
 
-The `clu` program reads CLU files, which are color lookup tables. The tool doesn't do anything except list each of the colors in the table. The program really ought to let you convert a CLU to a PNG image, but as of this writing, that's taken care of by the `tools/clu2png` Ruby script for now.
+The `clu` program reads CLU files, which are color lookup tables. The tool
+doesn't do anything except list each of the colors in the table. The program
+really ought to let you convert a CLU to a PNG image, but as of this
+writing, that's taken care of by the `tools/clu2png` Ruby script for now.
 
 ```
 $ ./build/src/clu/clu ./zz-tricky/Scene2/\!Scene2.CLU  2>/dev/null | head
@@ -31,15 +34,27 @@ Every CLU file specifies exactly 256 colors.
 
 ## `xpk`
 
-The `xpk` tool tries to decode XPK graphics. Note that a single XPK file can define multiple images (e.g. individual frames in an animation) but as of this writing, `xpk` will only try to decode the first image.
+The `xpk` tool tries to decode XPK graphics. Note that a single XPK file can
+define multiple images (e.g. individual frames in an animation) but as of
+this writing, `xpk` will only try to decode the first image.
 
 ```
 xpk: usage: xpk [-h] [-p] -c clu -o output file
 ```
 
-XPK graphics do not store color information directly, they only store indices into a color lookup table, or CLU. Therefore, you MUST provide the path to a CLU file in order to decode an XPK. You'll know which CLU to use because (typically) a single one can be found in each PRX (or PRS) archive. `IDPalette.CLU` or `_IDGlobal.CLU` will be used for anything that's contained in a student's locker.
+XPK graphics do not store color information directly, they only store
+indices into a color lookup table, or CLU. Therefore, you MUST provide the
+path to a CLU file in order to decode an XPK. You'll know which CLU to use
+because (typically) a single one can be found in each PRX (or PRS) archive.
+`IDPalette.CLU` or `_IDGlobal.CLU` will be used for anything that's
+contained in a student's locker.
 
-By default, `xpk` will write raw RGBA samples (24 bits per pixel). [GraphicsMagick](http://www.graphicsmagick.org/) (and/or [ImageMagick](https://imagemagick.org/index.php)) will allow you to do interesting things with them, but you'll need to pay attention to the width and height of the image. You'll need GraphicsMagick's `-depth` and `-size` options like so:
+By default, `xpk` will write raw RGBA samples (24 bits per pixel).
+[GraphicsMagick](http://www.graphicsmagick.org/) (and/or
+[ImageMagick](https://imagemagick.org/index.php)) will allow you to do
+interesting things with them, but you'll need to pay attention to the width
+and height of the image. You'll need GraphicsMagick's `-depth` and `-size`
+options like so:
 
 ```
 $ ./build/src/xpk/xpk -c tricky/IDGlobal/IDPalette.CLU -o /tmp/MAVglasses_01_H.rgba tricky/IDL/Mavi/MAVglasses_01_H.XPK 
@@ -49,7 +64,9 @@ $ ./build/src/xpk/xpk -c tricky/IDGlobal/IDPalette.CLU -o /tmp/MAVglasses_01_H.r
 $ gm convert -depth 8 -size 106x73 rgba:/tmp/MAVglasses_01_H.rgba [output_options ...] <outfile>
 ```
 
-If PNG support is present (CMake option `LUNAPURPURA_XPK_PNG_SUPPORT`, enabled by default) then `xpk` gains support for the `-p` option. When enabled, `-p` will generate a PNG image instead of raw RGBA samples.
+If PNG support is present (CMake option `LUNAPURPURA_XPK_PNG_SUPPORT`,
+enabled by default) then `xpk` gains support for the `-p` option. When
+enabled, `-p` will generate a PNG image instead of raw RGBA samples.
 
 ```
 $ ./build/src/xpk/xpk -c tricky/IDGlobal/IDPalette.CLU -p -o /tmp/MAVglasses_01_H.png tricky/IDL/Mavi/MAVglasses_01_H.XPK 
@@ -59,7 +76,14 @@ $ ./build/src/xpk/xpk -c tricky/IDGlobal/IDPalette.CLU -p -o /tmp/MAVglasses_01_
 
 ## `tools/fakesqs2`
 
-SQS2 compression is unknown to FFmpeg, VLC, vgmstream, and, well, virtually all audio software ever. We'll need to reverse engineer it. However, it turns out that the far more popular, well-understood compression scheme "SDX2" is a fairly close approximation. `fakesqs2` is a Ruby script which "patches" a AIFF-C file with SQS2 compression and writes a new file which pretends to be encoded with SDX2 compression. This allows the most of the audio for most of the _Rockett_ titles to be audible, but note that it's heavily distorted.
+SQS2 compression is unknown to FFmpeg, VLC, vgmstream, and, well, virtually
+all audio software ever. We'll need to reverse engineer it. However, it
+turns out that the far more popular, well-understood compression scheme
+"SDX2" is a fairly close approximation. `fakesqs2` is a Ruby script which
+"patches" a AIFF-C file with SQS2 compression and writes a new file which
+pretends to be encoded with SDX2 compression. This allows the most of the
+audio for most of the _Rockett_ titles to be audible, but note that it's
+heavily distorted.
 
 ```
 usage: fakesqs2 [options ...] file
@@ -67,9 +91,12 @@ usage: fakesqs2 [options ...] file
     -o, --outfile PATH               path to write new file
 ```
 
-You can safely use `fakesqs2` on AIFF files, and AIFF-C files which do not use SQS2 compression. A copy of the original file will be generated instead.
+You can safely use `fakesqs2` on AIFF files, and AIFF-C files which do not
+use SQS2 compression. A copy of the original file will be generated instead.
 
-By the way, you can install the [sox](http://sox.sourceforge.net/) software and use the `soxi` tool to quickly determine whether file is SQS2-ified or not:
+By the way, you can install the [sox](http://sox.sourceforge.net/) software
+and use the `soxi` tool to quickly determine whether file is SQS2-ified or
+not:
 
 ```
 $ soxi D1TrailerBox.Aif 
