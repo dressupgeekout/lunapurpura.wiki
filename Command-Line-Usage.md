@@ -1,6 +1,7 @@
 This article describes how to use the various command line tools which Luna Purpura provides.
 
 * `clu`
+* `prx`
 * `tools/clu2png`
 * `xpk`
 * `tools/fakesqs2`
@@ -29,6 +30,49 @@ $ ./build/src/clu/clu ./zz-tricky/Scene2/\!Scene2.CLU  2>/dev/null | head
 ```
 
 Every CLU file specifies exactly 256 colors.
+
+---------
+
+## `prx`
+
+The `prx` tool reads PRX archives. It currently does NOT understand PRD/PRS
+archives. You can use it to list the individual members of an archive or to
+extract all members, or a single member.
+
+```
+prx: usage: prx [options ...] [file]
+	prx file
+	prx -x [-n ID | -a] file
+	prx -h
+```
+
+The default action is to merely list the contents of the archive. `prx
+<file>` will do that for you. 
+
+```
+$ ./build/src/prx/prx ./data/tricky/Credits.PRX
+>> 4 entries:
+0                             0       0
+1     !Credits          CLU   64000   2056
+2     !Credits          DIB   64000   1082
+-1    credit            SMF   64000   3845087
+```
+
+Each row represents a single member in the archive. The columns are, from
+left to right: "internal ID," filename, file type, "resource ID," and
+finally the file size in bytes.
+
+If you want to extract a single member from an archive, use `prx -x -n <ID>
+<file>`. `-x` indicates you want to extract, and `-n <ID>` signifies your
+intention to extract only a specific member. The number should be the
+"internal ID" of the asset, that is, the number in the first column.
+
+CAVEAT: At the time of this writing, there is a bug where the last entry is
+always reported as having ID -1. So, beware: in the above example,
+credit.SMF is _actually_ referred to as #3.
+
+In place of `-n` and a number, you can pass the `-a` option to the extract
+command if you want to extract _all_ members from the given archive.
 
 ---------
 
