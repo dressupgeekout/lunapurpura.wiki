@@ -39,3 +39,9 @@ primarily because she doesn't have the original CD-ROMs:
 - [SMF File Format](https://github.com/dressupgeekout/lunapurpura/wiki/SMF-Technical-Documentation)
 - [XPK File Format](https://github.com/dressupgeekout/lunapurpura/wiki/XPK-Technical-Documentation)
 - [Luna Purpura's Lua Bindings](https://github.com/dressupgeekout/lunapurpura/wiki/Lua-Bindings-Technical-Documentation)
+
+
+## Research
+
+- [SMF Research](https://github.com/dressupgeekout/lunapurpura/wiki/SMF-Research)
+- [XPK Research](https://github.com/dressupgeekout/lunapurpura/wiki/XPK-Research)
