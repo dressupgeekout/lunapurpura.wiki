@@ -41,16 +41,17 @@ extract all members, or a single member.
 
 ```
 prx: usage: prx [options ...] [file]
-	prx file
-	prx -x [-n ID | -a] file
-	prx -h
+        prx -t <file>               List members
+        prx -x [-v] -n <ID> <file>  Extract a single member
+        prx -x [-v] -a <file>       Extract all members
+        prx -h                      Show this help message
 ```
 
-The default action is to merely list the contents of the archive. `prx
-<file>` will do that for you. 
+The `-t` option indicates you want to list all the members of the PRX
+archive.
 
 ```
-$ ./build/src/prx/prx ./data/tricky/Credits.PRX
+$ ./build/src/prx/prx -t ./data/tricky/Credits.PRX
 >> 4 entries:
 0                             0       0
 1     !Credits          CLU   64000   2056
@@ -73,6 +74,9 @@ credit.SMF is _actually_ referred to as #3.
 
 In place of `-n` and a number, you can pass the `-a` option to the extract
 command if you want to extract _all_ members from the given archive.
+
+If you pass the `-v` ("verbose") option to an extract command, then a
+message is printed for each member as they are extracted.
 
 ---------
 
