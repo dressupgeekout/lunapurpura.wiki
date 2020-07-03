@@ -10,11 +10,11 @@ ensure everything works on all the platforms we do plan on supporting.
 
 Luna Purpura is intended to run without issue on these platforms.
 
-| OS       | Can build? |
-| ---      | ---        |
-| Linux    | ?          |
-| Mac OS X | YES        |
-| Windows  | ?          |
+| OS               | Can build? |
+| ---              | ---        |
+| Debian (Linux)   | YES        |
+| Mac OS X         | YES        |
+| Windows          | ?          |
 
 
 ## Less critical platforms
