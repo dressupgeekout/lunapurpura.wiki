@@ -52,11 +52,10 @@ archive.
 
 ```
 $ ./build/src/prx/prx -t ./data/tricky/Credits.PRX
->> 4 entries:
-0                             0       0
+>> 3 entries:
 1     !Credits          CLU   64000   2056
 2     !Credits          DIB   64000   1082
--1    credit            SMF   64000   3845087
+3    credit            SMF   64000   3845087
 ```
 
 Each row represents a single member in the archive. The columns are, from
@@ -67,10 +66,6 @@ If you want to extract a single member from an archive, use `prx -x -n <ID>
 <file>`. `-x` indicates you want to extract, and `-n <ID>` signifies your
 intention to extract only a specific member. The number should be the
 "internal ID" of the asset, that is, the number in the first column.
-
-CAVEAT: At the time of this writing, there is a bug where the last entry is
-always reported as having ID -1. So, beware: in the above example,
-credit.SMF is _actually_ referred to as #3.
 
 In place of `-n` and a number, you can pass the `-a` option to the extract
 command if you want to extract _all_ members from the given archive.
