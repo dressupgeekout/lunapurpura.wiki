@@ -1,4 +1,19 @@
-In order to guarantee we're all using exactly the same data, here are the SHA-256 hashes of the games' data. If your files conflict with these ones, let @dressupgeekout know, we'll try to figure out what's wrong.
+In order to guarantee we're all using exactly the same data, here are the
+**SHA-256** hashes of the games' data. If your files conflict with these
+ones, let @dressupgeekout know, we'll try to figure out what's wrong.
+
+I created these with the following commands:
+
+```sh
+$ cd /path/to/RESOURCE
+$ find . -type f -exec shasum -a256 {} \;
+```
+
+* [_Rockett's New School_](#rocketts-new-school)
+* [_Rockett's Tricky Decision_](#rocketts-tricky-decision)
+* [_Rockett's Secret Invitation_](#rocketts-secret-invitation)
+
+
 
 # _Rockett's New School_
 
