@@ -112,9 +112,9 @@ $ ./build/src/xpk/xpk -c tricky/IDGlobal/IDPalette.CLU -o /tmp/MAVglasses_01_H.r
 $ gm convert -depth 8 -size 106x73 rgba:/tmp/MAVglasses_01_H.rgba [output_options ...] <outfile>
 ```
 
-If PNG support is present (CMake option `LUNAPURPURA_XPK_PNG_SUPPORT`,
-enabled by default) then `xpk` gains support for the `-p` option. When
-enabled, `-p` will generate a PNG image instead of raw RGBA samples.
+If PNG support is present (CMake option `LUNAPURPURA_PNG_SUPPORT`, enabled
+by default) then `xpk` gains support for the `-p` option. When enabled, `-p`
+will generate a PNG image instead of raw RGBA samples.
 
 ```
 $ ./build/src/xpk/xpk -c tricky/IDGlobal/IDPalette.CLU -p -o /tmp/MAVglasses_01_H.png tricky/IDL/Mavi/MAVglasses_01_H.XPK 
