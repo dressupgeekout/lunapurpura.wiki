@@ -31,4 +31,6 @@ welcome.
 
 # Building on Windows
 
-AFAICT, Cygwin will be necessary. I should give it a shot, once I have access to a proper Windows setup again. 
+~~AFAICT, Cygwin will be necessary. I should give it a shot, once I have access to a proper Windows setup again.~~
+
+You can use Visual Studio. TODo: Write a tutorial
