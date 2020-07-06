@@ -44,3 +44,8 @@ Here's what I had to do in order to build Luna Purpura on Windows 10.
 - You have the option to change the CMake parameters. For the time being,
   you must disable support for Lua, mruby and PNG.
 - Now you should be able to Ctrl-Shift-B to build!
+
+
+## Crosscompiling with mingw
+
+After giving a shot, maybe we'll upload some precompiled binaries 
