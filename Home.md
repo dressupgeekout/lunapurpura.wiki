@@ -6,6 +6,12 @@ Welcome to the Luna Purpura wiki!
   gives an overview of what works and what doesn't.
 
 
+## Run the LÖVE-based playable demo
+
+- It can be a little complicated to get the LÖVE stuff up and running, but LÖVE definitely makes prototyping more convenient overall.
+- [Read the HOWTO](https://github.com/dressupgeekout/lunapurpura/wiki/HOWTO-run-the-L%C3%96VE-playable-demo) to learn how to configure the playable demo.
+
+
 ## Games we plan on supporting
 
 ### Higher priority
