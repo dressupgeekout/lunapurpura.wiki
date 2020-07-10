@@ -43,5 +43,7 @@ primarily because she doesn't have the original CD-ROMs:
 
 ## Research
 
+- [Cxt Research](https://github.com/dressupgeekout/lunapurpura/wiki/Cxt-Research)
+- [Dxr Research](https://github.com/dressupgeekout/lunapurpura/wiki/Dxr-Research)
 - [SMF Research](https://github.com/dressupgeekout/lunapurpura/wiki/SMF-Research)
 - [XPK Research](https://github.com/dressupgeekout/lunapurpura/wiki/XPK-Research)
