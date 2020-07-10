@@ -4,4 +4,4 @@ The Cxt files found in _Secret Paths_ correspond to Macromedia Director. They co
 ## External links
 
 - [Lingo (programming language) on Wikipedia](https://en.wikipedia.org/wiki/Lingo_(programming_language))
-- [Rosenwzeig, Gary. _Advanced Lingo for Games._ Internet ARchive](https://archive.org/details/advancedlingoforgames)
+- [Rosenwzeig, Gary. _Advanced Lingo for Games._](https://archive.org/details/advancedlingoforgames) on the Internet Archive
