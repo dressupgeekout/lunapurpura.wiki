@@ -41,10 +41,11 @@ extract all members, or a single member.
 
 ```
 prx: usage: prx [options ...] [file]
-        prx -t <file>               List members
-        prx -x [-v] -n <ID> <file>  Extract a single member
-        prx -x [-v] -a <file>       Extract all members
-        prx -h                      Show this help message
+	prx -t <file>                          List members
+	prx -x [-v] -n <ID> <file>             Extract a single member
+	prx -x [-v] -f <TYPE> -r <RID> <file>  Extract a single member by RID
+	prx -x [-v] -a <file>                  Extract all members
+	prx -h                                 Show this help message
 ```
 
 The `-t` option indicates you want to list all the members of the PRX
@@ -62,13 +63,23 @@ Each row represents a single member in the archive. The columns are, from
 left to right: "internal ID," filename, file type, "resource ID," and
 finally the file size in bytes.
 
-If you want to extract a single member from an archive, use `prx -x -n <ID>
-<file>`. `-x` indicates you want to extract, and `-n <ID>` signifies your
-intention to extract only a specific member. The number should be the
-"internal ID" of the asset, that is, the number in the first column.
+If you want to extract a single member from an archive, you have two
+options. You may either refer to the desired member by its "internal" ID, or
+you may use its "resource ID" (or RID).
 
-In place of `-n` and a number, you can pass the `-a` option to the extract
-command if you want to extract _all_ members from the given archive.
+_Extract via internal ID._ `prx -x -n <ID> <file>`. `-x` indicates you want
+to extract, and `-n <ID>` signifies your intention to extract only a
+specific member.  The number should be the "internal ID" of the asset, that
+is, the number in the first column.
+
+_Extract via resource ID (RID)._ `prx -x -f <TYPE> -r <RID> <file>`.
+Resource IDs are not globally unique across all resources, instead they are
+"namespaced" by filetype. Therefore, you must provide a 3-letter `TYPE` as
+well as a numerical resource ID (the value in the third column of the
+listing).
+
+If you want to extract _all_ members from the given archive, pass the `-a`
+option alongside `-x`.
 
 If you pass the `-v` ("verbose") option to an extract command, then a
 message is printed for each member as they are extracted.
