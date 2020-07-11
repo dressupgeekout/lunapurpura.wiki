@@ -15,10 +15,13 @@ describes how to do that.
 
 The overall goal is:
 
-- (1) compile Luna Purpura's libraries (liblpprx, liblpxpk, etc.),
+- (1) compile Luna Purpura's libraries (liblpprx, liblpxpk, etc.)
 - (2a) compile Luna Purpura's Lua bindings (luaprx.so, luapxpk.so, etc.),
 - (2b) while linking against LÖVE's version of Lua, which is actually
-  [LuaJIT][luajit].
+  [LuaJIT][luajit]
+- (3) rearrange the Lua bindings in a way with LÖVE expects
+- (4) extract a _Rockett_ game to Luna Purpura's 'love' directory 
+- (5) launch the game
 
 
 ## Compiling LÖVE bindings on macOS
@@ -67,7 +70,7 @@ a way which CMake can understand.
 
 I personally do something like this:
 
-```
+```bash
 # Create an easy-to-find directory with LuaJIT's development files -- I'm at
 # the top of the Luna Purpura source tree right now
 $ mkdir -p ./lua
@@ -82,7 +85,7 @@ $ ln -sf /Applications/love.app/Contents/Frameworks/Lua.framework/Versions/A/Lua
 
 Now, CMake will be able to understand what's going on here.
 
-```
+```bash
 $ mkdir ./build
 
 $ cmake ..                             \
@@ -93,10 +96,10 @@ $ cmake ..                             \
 
 After building everything with `make`, we're still not done yet! Lua's
 package loader has certain conventions which are NOT the same as those for a
-C linker. Now we need to copy the Lua bindings we just made (which are C
+C linker. So, we now need to copy the Lua bindings we just made (which are C
 libraries) and arrange them in a way which LÖVE can understand.
 
-```
+```bash
 for name in clu prx xpk; do
   cp ../build/src/lua/liblua${name}.dylib ../love/lua${name}.so
 done
@@ -105,7 +108,7 @@ done
 Finally, the 'love' directory of Luna Purpura has all the required code,
 arranged in the expected way. We are ready to launch the game:
 
-```
+```bash
 $ cd ../love
 $ /Applications/love.app/Contents/MacOS/love ./
 ```
