@@ -34,3 +34,8 @@ I think support for controller input will be a welcome addition.
 This one's pretty obvious. 640x480 is annoyingly small by today's standards.
 Contemporary computers are powerful enough such that we could attempt to
 scale the game's graphical assets up to higher resolutions at runtime.
+
+
+# Proposal: Fine-grained seeking in movie sequences
+
+In the _Rockett_ games, we can seek forward or backward in a story only with the clunky granularity of the "back" and "forward" hand icons, i.e., on a per-choice basis. It would be much nicer if a player could jog forward and/or backward as they please, perhaps with a controllable playhead. Maybe the player could adjust the speed at which the game plays, too.
