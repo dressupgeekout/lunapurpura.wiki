@@ -45,6 +45,7 @@ primarily because she doesn't have the original CD-ROMs:
 - [SMF File Format](https://github.com/dressupgeekout/lunapurpura/wiki/SMF-Technical-Documentation)
 - [XPK File Format](https://github.com/dressupgeekout/lunapurpura/wiki/XPK-Technical-Documentation)
 - [Luna Purpura's Lua Bindings](https://github.com/dressupgeekout/lunapurpura/wiki/Lua-Bindings-Technical-Documentation)
+- [Hidden Hallway Technical Details](https://github.com/dressupgeekout/lunapurpura/wiki/Hidden-Hallway-Technical-Details)
 
 
 ## Research
