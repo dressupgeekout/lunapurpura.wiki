@@ -41,11 +41,11 @@ extract all members, or a single member.
 
 ```
 prx: usage: prx [options ...] [file]
-	prx -t <file>                          List members
-	prx -x [-v] -n <ID> <file>             Extract a single member
-	prx -x [-v] -f <TYPE> -r <RID> <file>  Extract a single member by RID
-	prx -x [-v] -a <file>                  Extract all members
-	prx -h                                 Show this help message
+	prx -t <file>                                      List members
+	prx -x [-v] [-o <path>] -n <ID> <file>             Extract a single member
+	prx -x [-v] [-o <path>] -f <TYPE> -r <RID> <file>  Extract a single member by RID
+	prx -x [-v] -a <file>                              Extract all members
+	prx -h                                             Show this help message
 ```
 
 The `-t` option indicates you want to list all the members of the PRX
@@ -77,6 +77,12 @@ Resource IDs are not globally unique across all resources, instead they are
 "namespaced" by filetype. Therefore, you must provide a 3-letter `TYPE` as
 well as a numerical resource ID (the value in the third column of the
 listing).
+
+By default, the name of the extracted file is based on what is stored inside
+the archive. (To avoid writing duplicate files, the default filename also
+embeds member's RID.)  However, you may extract the member to a location of
+your choosing with the `-o <path>` option. If the specified path is `-` (a
+single dash), then the member will be written to the standard output.
 
 If you want to extract _all_ members from the given archive, pass the `-a`
 option alongside `-x`.
