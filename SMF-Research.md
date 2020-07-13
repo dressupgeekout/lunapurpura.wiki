@@ -1,3 +1,5 @@
+Primary issue: https://github.com/dressupgeekout/lunapurpura/issues/2
+
 # Tips and tricks
 
 Force a SMF file to be an audio file. It demonstrates how audio data and non-audio data are interspersed with one another.
