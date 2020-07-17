@@ -10,3 +10,16 @@
 | SMF    | Presage      | Animation w/ audio |
 | XMV    | Presage      | Animation |
 | XPK    | Presage      | Raster graphics, animation |
+
+
+For convenience, here's a mapping from title to developer.
+
+| Title | Developer |
+| ----- | --------- |
+| _Rockett's Adventure Maker_       | ImageBuilder |
+| _Rockett's First Dance_           | Presage |
+| _Rockett's New School_            | Presage |
+| _Rockett's Secret Invitation_     | Presage |
+| _Rockett's Tricky Decision_       | Presage |
+| _Secret Paths in the Forest_      | Media Concrete |
+| _Secret Paths to the Sea_         | ImageBuilder |
