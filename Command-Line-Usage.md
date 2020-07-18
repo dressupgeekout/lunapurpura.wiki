@@ -2,6 +2,7 @@ This article describes how to use the various command line tools which Luna Purp
 
 * `clu`
 * `prx`
+* `mmfw`
 * `tools/clu2png`
 * `xpk`
 * `tools/fakesqs2`
@@ -89,6 +90,49 @@ option alongside `-x`.
 
 If you pass the `-v` ("verbose") option to an extract command, then a
 message is printed for each member as they are extracted.
+
+---------
+
+## `mmfw`
+
+The `mmfw` reads the various kinds of MMFW archives. MMFW archives usually
+have the following file extensions: `MMA` ("MMFW Sounds"), `MMF` ("MMFW
+Films"), and `MMP` ("MMFW Pictures"). These are in fact different file
+formats (because each one stores different kinds of metadata) but they're
+mostly the same and therefore only 1 tool is needed to extract files from
+any of them.
+
+```
+mmfw: usage: mmfw [options ...] [file]
+	mmfw -t <file>                List archive members
+	mmfw -x [-v] -a <file>        Extract all members
+	mmfw -x [-v] -n <id> <file>   Extract a single member
+```
+
+The `-t` option indicates you want to list all members of the archive.
+
+```
+$ ./build/src/mmfw/mmfw -t ./MAKER/Comics.MMF 
+mmfw: "Films" MMFW archive with 7 members
+0       presents.flm                      3552
+1       ramCredits.flm                    646588
+2       ramFlash.flm                      7238060
+3       ramIntro.flm                      7793948
+4       ramTitle.flm                      21813148
+5       IbsLogo.flm                       22949984
+6       PMsplash.flm                      24137272
+```
+
+Each row represents a single member in the archive. The columns are, from
+left to right: the ID, filename, and its internal offset.
+
+If you want to extract a single member from the archive, you will need to
+consult its ID (above) and use this number for the `-n <ID>` option in `mmfw
+-x -n <ID>`.  Otherwise, use `-a` in place of `-n <ID>` to signify your
+intention to extract all members into the current directory.
+
+While extracting, you may enable verbose mode with `-v`, which will write a
+status message to stderr as each member is extracted.
 
 ---------
 
