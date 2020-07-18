@@ -2,7 +2,7 @@
 | ---    | ---            | ---      |
 | CLU    | Presage        | Color lookup table for XPKs |
 | Cxt    | Media Concrete | Macromedia Director file |
-| Dxe    | Media Concrete | Macromedia Director file |
+| Dxr    | Media Concrete | Macromedia Director file |
 | MMA    | ImageBuilder   | Archive of audio |
 | MMF    | ImageBuilder   | Archive of "films" |
 | MMP    | ImageBuilder   | Archive of raster graphics |
