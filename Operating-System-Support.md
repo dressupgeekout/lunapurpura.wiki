@@ -25,7 +25,7 @@ welcome.
 
 | OS       | Can build? |
 | ---      | ---        |
-| NetBSD   | ?          |
+| NetBSD   | YES        |
 
 
 
