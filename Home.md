@@ -16,8 +16,6 @@ Welcome to the Luna Purpura wiki!
 
 ### Higher priority
 
-These are the games which @dressupgeekout is currently focused on.
-
 * _Rockett's New School_
 * _Rockett's Tricky Decision_
 * _Rockett's Secret Invitation_
@@ -26,9 +24,7 @@ These are the games which @dressupgeekout is currently focused on.
 
 ### Lower priority
 
-These are the games which @dressupgeekout is _not_ currently focused on,
-primarily because she doesn't have the original CD-ROMs:
-
+* _Rockett's Adventure Maker_
 * _Secret Paths in the Forest_
 * _Secret Paths to the Sea_
 
@@ -40,6 +36,7 @@ primarily because she doesn't have the original CD-ROMs:
 
 ## Technical Documentation
 
+- [File Format Overview](https://github.com/dressupgeekout/lunapurpura/wiki/File-Format-Overview)
 - [CLU File Format](https://github.com/dressupgeekout/lunapurpura/wiki/CLU-Technical-Documentation)
 - [PRX, PRD/PRS File Formats](https://github.com/dressupgeekout/lunapurpura/wiki/PRX,-PRD,-PRS-Technical-Documentation)
 - [SMF File Format](https://github.com/dressupgeekout/lunapurpura/wiki/SMF-Technical-Documentation)
