@@ -47,7 +47,6 @@ Welcome to the Luna Purpura wiki!
 
 ## Research
 
-- [Cxt Research](https://github.com/dressupgeekout/lunapurpura/wiki/Cxt-Research)
-- [Dxr Research](https://github.com/dressupgeekout/lunapurpura/wiki/Dxr-Research)
+- [Cxt/Dxr Research](https://github.com/dressupgeekout/lunapurpura/wiki/Cxt-Dxr-Research)
 - [SMF Research](https://github.com/dressupgeekout/lunapurpura/wiki/SMF-Research)
 - [XPK Research](https://github.com/dressupgeekout/lunapurpura/wiki/XPK-Research)
