@@ -50,3 +50,8 @@ Welcome to the Luna Purpura wiki!
 - [Cxt/Dxr Research](https://github.com/dressupgeekout/lunapurpura/wiki/Cxt-Dxr-Research)
 - [SMF Research](https://github.com/dressupgeekout/lunapurpura/wiki/SMF-Research)
 - [XPK Research](https://github.com/dressupgeekout/lunapurpura/wiki/XPK-Research)
+
+
+## External Resources
+
+- [Purple Moon Wiki: Technical Information](https://purplemoon.fandom.com/wiki/Technical_Information)
