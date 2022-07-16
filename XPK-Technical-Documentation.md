@@ -42,35 +42,53 @@ from Presage Software. Therefore, the names of instructions are entirely
 Luna Purpura's invention.
 
 In the following table, _(NEWLINE)_ means: "Go to the beginning of the next
-line", that is: **_x_ := 0, and _y_ := _y_+1**
+line", that is: **_x_ := 0** and **_y_ := _y_+1**
 
 | Prefix | Name | Description |
 | ---    | ---  | ---         |
-| 0x0<i>n</i>    | `XPKINST_REPEAT`      | |
-| 0x2<i>n</i>    | `XPKINST_XSKIP`       | Skip _n_ bytes in the _x_ direction |
-| 0x3<i>n</i>    | `XPKINST_BIGXSKIP`    | Skip _n_+16 bytes in the _x_ direction |
-| 0x5<i>n</i>    | `XPKINST_BIGRLE`      | The following color will be painted _n_+16 times |
-| 0x6<i>n</i>    | `XPKINST_DIRECT`      | The following _n_ bytes represent individual colors |
-| 0x7<i>n</i>    | `XPKINST_BIGDIRECT`   | The following _n_+16 bytes represent individual colors |
-| 0xA<i>n</i>    | `XPKINST_SETXNL`      | |
-| 0xB<i>n</i>    | `XPKINST_BIGSETXNL`   | Go down 1 line, and _n_+16 is the new _x_ coordinate |
-| 0xC<i>n</i>    | `XPKINST_RLENL`       | _(NEWLINE)_, and the following color will be painted _n_ times |
-| 0xD<i>n</i>    | `XPKINST_BIGRLENL`    | _(NEWLINE)_, and the following color will be painted _n_+16 times |
-| 0xE<i>n</i>    | `XPKINST_DIRECTNL`    | _(NEWLINE)_, and the following _n_ bytes represent individual colors |
-| 0xF<i>n</i>    |` XPKINST_BIGDIRECTNL` | _(NEWLINE)_, and the following _n_+16 bytes represent individual colors |
+| 0x0<i>n</i> (_n_ != 1)  | `XPKINST_REPEAT`         | (see "The Repeat-Stack") |
+| 0x01                    | `XPKINST_REPEAT_END`     | (see "The Repeat-Stack") |
+| 0x1<i>n</i>             | `XPKINST_BIGREPEAT`      | (see "The Repeat-Stack") |
+| 0x2<i>n</i>             | `XPKINST_XSKIP`          | Skip _n_ bytes in the _x_ direction |
+| 0x3<i>n</i>             | `XPKINST_BIGXSKIP`       | Skip _n_+16 bytes in the _x_ direction |
+| 0x4<i>n</i>             | `XPKINST_RLE`            | The following color will be painted _n_ times |
+| 0x5<i>n</i>             | `XPKINST_BIGRLE`         | The following color will be painted _n_+16 times |
+| 0x6<i>n</i>             | `XPKINST_DIRECT`         | The following _n_ bytes represent individual colors |
+| 0x7<i>n</i>             | `XPKINST_BIGDIRECT`      | The following _n_+16 bytes represent individual colors |
+| 0x8<i>n</i> (_n_ != 1)  | `XPKINST_LINEREPEAT`     | (see "The Repeat-Stack") |
+| 0x81                    | `XPKINST_LINEREPEAT_END` | (see "The Repeat-Stack") |
+| 0x9<i>n</i>             | `XPKINST_BIGLINEREPEAT`  | (see "The Repeat-Stack") |
+| 0xA0                    | `XPKINST_SETXNL`         | _(NEWLINE)_, but the next 2-byte word is the new _x_ coordinate |
+| 0xA<i>n</i> (_n_ != 0)  | `XPKINST_SETXNL`         | _(NEWLINE)_, but _n_ is the new _x_ coordinate |
+| 0xB<i>n</i>             | `XPKINST_BIGSETXNL`      | _(NEWLINE)_, but _n_+16 is the new _x_ coordinate |
+| 0xC<i>n</i>             | `XPKINST_RLENL`          | _(NEWLINE)_, and the following color will be painted _n_ times |
+| 0xD<i>n</i>             | `XPKINST_BIGRLENL`       | _(NEWLINE)_, and the following color will be painted _n_+16 times |
+| 0xE<i>n</i>             | `XPKINST_DIRECTNL`       | _(NEWLINE)_, and the following _n_ bytes represent individual colors |
+| 0xF<i>n</i>             | `XPKINST_BIGDIRECTNL`    | _(NEWLINE)_, and the following _n_+16 bytes represent individual colors |
 
 
-### More complicated ones
+### The Repeat-Stack
 
-| .   | .   | .
-| --- | --- | ---
-| 0x4<i>n</i>    | `XPKINST_RLE`         | The following color will be painted _n_ times |
-| 0x8<i>n</i> (_n_ != 1) | `XPKINST_LINEREPEAT`     | |
-| 0x81                   | `XPKINST_LINEREPEAT_END` | Terminator for `XPKINST_LINEREPEAT` |
+Some instructions are to be interpreted as if there is a simple sort of stack machine.
 
+The instructions `XPKINST_REPEAT` and `XPKINST_BIGREPEAT` indicate the
+beginning of a range of instructions, and `XPKINST_REPEAT_END` marks the end of
+that range.
 
-<!--
-| 0x41 `XPKINST_EOF`
-- 0x81 `XPKINST_LINEREPEAT_END`
-0x00: `XPKINST_RLENEXT`
--->
+Similarly, the instructions `XPKINST_LINEREPEAT` and `XPKINST_BIGLINEREPEAT`
+indicate the beginning of a different sort of range of instructions -- and
+`XPKINST_LINEREPEAT_END` marks the end.
+
+- `XPKINST_REPEAT` (0x0<i>n</i>, _n_ != 1) means: the instructions within the
+  range will be repeated _n_ times.
+
+- `XPKINST_BIGREPEAT` (0x1<i>n</i>) means: the instructions within the
+  range will be repeated _n_+16 times.
+
+- `XPKINST_LINEREPEAT` (0x8<i>n</i>, _n_ != 1) means: the instructions within
+  the range will be repeated _n_ times, but with a _(NEWLINE)_ after each
+  iteration.
+
+- `XPKINST_BIGLINEREPEAT` (0x9<i>n</i>) means: the instructions within the
+  range will be repeated _n_+16 times, but with a _(NEWLINE)_ after each
+  iteration.
